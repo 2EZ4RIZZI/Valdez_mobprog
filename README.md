@@ -1,41 +1,47 @@
-# CampusLoop
+# Lab 1A Boilerplate: File Structuring | Design Pattern
 
-CampusLoop is a Flutter social feed app for the Valdez Mobprog laboratory
-activities. The Lab 2A update adds a dynamic newsfeed, a scrollable
-notifications screen, tab-based navigation, app branding, and a custom color
-palette.
+Starter code for Laboratory Activity 1A. Copy these files into your
+Flutter project (folder `surname_mobprog`), replacing `surname` with
+your own surname.
 
-## Lab Activity 2A: Discussion
+## Files
 
-I managed the posts and notifications by keeping their content in typed lists
-and using `ListView.builder` and `ListView.separated` to create each row from
-the corresponding data. This keeps the data separate from the presentation,
-makes it straightforward to add or edit entries, and allows both screens to
-scroll without building every row at once. Each post has its own author, text,
-date, like/comment/share counts, and optional image path; the image widget is
-only included when that path is present.
+- `pubspec.yaml` - project name, flutter_screenutil 5.9.3, provider 6.1.5.
+- `lib/main.dart` - app entry: ScreenUtilInit (360x690), MaterialApp,
+  routes `/home` and `/newsfeed`.
+- `lib/constants.dart` - colors used in many places (Facebook blue).
+- `lib/screens/home_screen.dart` - "facebook" app bar, bottom navigation
+  (Home, Notifications).
+- `lib/screens/newsfeed_screen.dart` - the list of two posts, and the
+  `Post` model.
+- `lib/widgets/custom_text.dart` - reusable text widget (DRY).
+- `lib/widgets/newsfeed_card.dart` - one post card: avatar, name, date,
+  post text, optional image, like/comment/share, "Write a comment...".
 
-The main challenges were making long lists scroll instead of overflowing,
-handling posts with and without images, and keeping the navigation title in
-sync with the selected tab. I addressed these by using Flutter's lazy list
-widgets, a nullable image field with a conditional image widget, and a single
-selected-tab index to choose both the page and its AppBar title. I also used
-the existing reusable `CustomText` widget for notification content, added
-three navigation destinations beyond the feed, and changed the app branding
-and shared colors in the existing constants file.
+## Your TODOs
 
-## Project structure
+1. In `pubspec.yaml`, replace `surname` with your own surname.
+2. In `newsfeed_screen.dart`, Post 1 is YOUR post: replace 'Your Name'
+   with your own name and write your own post text. Post 2 is by a
+   CLASSMATE you pick: replace "Classmate's Name" with their name.
+3. An image file named `post_image.png` is already in `assets/images/`
+   (a placeholder). Replace it with your own image, or change the
+   `imageAsset` path to your own image. If the file is missing, the card
+   shows a grey placeholder instead of crashing.
+   Fonts are optional: the font lines in `pubspec.yaml` are commented out.
+   Add your font files to `assets/fonts/` and uncomment them to use them.
+4. Do the three enhancements (image widget, avatar, widget-based
+   like/comment buttons). Each one is marked with a TODO in the code.
 
-- `lib/screens/newsfeed_screen.dart` stores the ten post records and builds
-  their feed.
-- `lib/screens/notification_screen.dart` stores twenty notification records
-  and builds the scrollable notification list.
-- `lib/widgets/` contains the reusable post, notification, and text widgets.
-- `lib/constants.dart` contains the shared CampusLoop color palette.
+## Run it
 
-## Run
-
-```shell
+```
 flutter pub get
 flutter run
 ```
+
+## Submit
+
+Follow the Requirements for Submission in the activity file: the
+discussion answer in README.md, screenshots before and after the
+enhancement, and the link to your GitHub project repository.
