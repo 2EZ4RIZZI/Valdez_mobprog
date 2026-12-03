@@ -48,16 +48,6 @@ enhancement, and the link to your GitHub project repository.
 
 ## Lab 2A Discussion
 
-I managed posts and notifications by keeping their data separate from
-their presentation. Posts are stored as `Post` objects and displayed
-with `ListView.builder` and the reusable `NewsFeedCard` widget.
-Notifications are stored in a list and shown with `ListView.separated`
-and a reusable notification widget. A name-to-image map keeps each
-notification paired with the right profile photo.
+I managed the posts and notifications by storing each one as an item in a list, with its own details such as the author, date, post text, and optional image. The newsfeed and notification screens then build a widget for each item from those lists. This keeps the content organized and makes it easier to add or update items without writing a separate widget for every post or notification.
 
-The main challenges were keeping the data passed to each widget
-consistent and connecting notifications to the bottom navigation. I
-addressed these by giving the post card explicit fields for its counts,
-using the profile-image map, and placing the newsfeed and notifications
-in the home screen's `IndexedStack`. Running Flutter analysis helped
-identify and fix syntax and parameter errors.
+One challenge was displaying many items without the screen overflowing. I addressed this by using scrollable lists so users can move through all the posts and notifications. Another challenge was handling posts with and without images. I made the image optional so posts without one display normally, while posts with an image show it in the feed. Keeping the data separate from the display widgets also helped make the screens easier to maintain.
