@@ -45,3 +45,19 @@ flutter run
 Follow the Requirements for Submission in the activity file: the
 discussion answer in README.md, screenshots before and after the
 enhancement, and the link to your GitHub project repository.
+
+## Lab 2A Discussion
+
+I managed posts and notifications by keeping their data separate from
+their presentation. Posts are stored as `Post` objects and displayed
+with `ListView.builder` and the reusable `NewsFeedCard` widget.
+Notifications are stored in a list and shown with `ListView.separated`
+and a reusable notification widget. A name-to-image map keeps each
+notification paired with the right profile photo.
+
+The main challenges were keeping the data passed to each widget
+consistent and connecting notifications to the bottom navigation. I
+addressed these by giving the post card explicit fields for its counts,
+using the profile-image map, and placing the newsfeed and notifications
+in the home screen's `IndexedStack`. Running Flutter analysis helped
+identify and fix syntax and parameter errors.

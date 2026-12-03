@@ -25,12 +25,31 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Ricci Valdez App',
           theme: ThemeData(
-            primaryColor: AppColors.facebookBlue,
+            brightness: Brightness.dark,
+            colorScheme:
+                ColorScheme.fromSeed(
+                  seedColor: AppColors.accent,
+                  brightness: Brightness.dark,
+                ).copyWith(
+                  primary: AppColors.accent,
+                  onPrimary: AppColors.charcoal,
+                  secondary: AppColors.accent,
+                  onSecondary: AppColors.charcoal,
+                  surface: AppColors.surface,
+                  onSurface: AppColors.textPrimary,
+                ),
             scaffoldBackgroundColor: AppColors.background,
+            textTheme: ThemeData.dark().textTheme.apply(
+              bodyColor: AppColors.textPrimary,
+              displayColor: AppColors.textPrimary,
+            ),
+            iconTheme: const IconThemeData(color: AppColors.textPrimary),
+            dividerColor: AppColors.charcoal,
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.white,
+              backgroundColor: AppColors.surface,
+              foregroundColor: AppColors.textPrimary,
               elevation: 1,
             ),
           ),

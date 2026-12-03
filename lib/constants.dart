@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Facebook blue, used for the app bar title and the like button.
-  static const Color facebookBlue = Color(0xFF1877F2);
-  static const Color white = Colors.white;
-  static const Color black = Colors.black;
-  static const Color grey = Colors.grey;
-  static const Color lightGrey = Color(0xFFF0F2F5);
-  static const Color background = Color(0xFFF0F2F5);
+  static const Color accent = Color(0xFFFFA31A);
+  static const Color charcoal = Color(0xFF1B1B1B);
+  static const Color surface = charcoal;
+  static const Color fieldSurface = charcoal;
+  static const Color textPrimary = accent;
+  static const Color textSecondary = accent;
+  static const Color background = charcoal;
 }
