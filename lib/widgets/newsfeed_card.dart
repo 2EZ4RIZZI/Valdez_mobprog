@@ -16,6 +16,8 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    required this.comments,
+    required this.shares,
     required this.avatarAsset,
     this.imageAsset,
     required this.onLike,
@@ -25,6 +27,8 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final int comments;
+  final int shares;
   final String avatarAsset;
   final String? imageAsset;
   final VoidCallback onLike;
@@ -33,7 +37,7 @@ class NewsFeedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
-      color: AppColors.white,
+      color: AppColors.surface,
       child: Padding(
         padding: EdgeInsets.all(12.w),
         child: Column(
@@ -53,19 +57,16 @@ class NewsFeedCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    CustomText(text: authorName, fontWeight: FontWeight.bold),
                     CustomText(
                       text: date,
                       fontSize: 13,
-                      color: AppColors.grey,
+                      color: AppColors.textSecondary,
                     ),
                   ],
                 ),
                 const Spacer(),
-                const Icon(Icons.more_horiz, color: AppColors.grey),
+                const Icon(Icons.more_horiz, color: AppColors.textSecondary),
               ],
             ),
             SizedBox(height: 10.h),
@@ -89,11 +90,11 @@ class NewsFeedCard extends StatelessWidget {
                     return Container(
                       width: double.infinity,
                       height: 200.h,
-                      color: AppColors.lightGrey,
+                      color: AppColors.fieldSurface,
                       alignment: Alignment.center,
                       child: const CustomText(
                         text: 'Post image',
-                        color: AppColors.grey,
+                        color: AppColors.textSecondary,
                       ),
                     );
                   },
@@ -103,18 +104,14 @@ class NewsFeedCard extends StatelessWidget {
             // Likes, comments, and shares.
             Row(
               children: [
-                const Icon(
-                  Icons.thumb_up,
-                  color: AppColors.facebookBlue,
-                  size: 18,
-                ),
+                const Icon(Icons.thumb_up, color: AppColors.accent, size: 18),
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
+                CustomText(
+                  text: '$comments Comments   $shares Shares',
                   fontSize: 13,
-                  color: AppColors.grey,
+                  color: AppColors.textSecondary,
                 ),
               ],
             ),
@@ -148,12 +145,12 @@ class NewsFeedCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: AppColors.lightGrey,
+                color: AppColors.fieldSurface,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: const CustomText(
                 text: 'Write a comment...',
-                color: AppColors.grey,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -181,9 +178,9 @@ class _ActionButton extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(icon, color: AppColors.grey, size: 20),
+          Icon(icon, color: AppColors.textSecondary, size: 20),
           SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
+          CustomText(text: label, color: AppColors.textSecondary),
         ],
       ),
     );
