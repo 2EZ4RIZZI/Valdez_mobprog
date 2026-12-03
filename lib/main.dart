@@ -4,10 +4,6 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
-// App entry.
-// TODO: In pubspec.yaml, replace 'surname' with your own surname
-// (name: surname_mobprog). The folder name is surname_mobprog.
-
 void main() {
   runApp(const MyApp());
 }
@@ -25,13 +21,20 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Valdez Connect',
           theme: ThemeData(
+            brightness: Brightness.dark,
             primaryColor: AppColors.facebookBlue,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.white,
+              foregroundColor: AppColors.black,
               elevation: 1,
+            ),
+            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+              backgroundColor: AppColors.white,
+              selectedItemColor: AppColors.facebookBlue,
+              unselectedItemColor: AppColors.grey,
             ),
           ),
           initialRoute: '/home',
