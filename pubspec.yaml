@@ -1,5 +1,5 @@
-name: surname_mobprog
-description: "A new Flutter project."
+name: valdez_mobprog
+description: "CampusLoop social media app for Valdez Mobprog."
 publish_to: 'none'
 version: 0.1.0
 
@@ -9,8 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # TODO: Replace 'surname' in the name above with your own surname.
-  # Example: name: castaneda_mobprog
   flutter_screenutil: ^5.9.3
   provider: ^6.1.5
 
