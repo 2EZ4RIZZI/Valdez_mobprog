@@ -2,32 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
+import 'image_source.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    required this.avatarAsset,
+    required this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
-  final String avatarAsset;
+  final String avatarImage;
 
   @override
   Widget build(BuildContext context) {
+    final avatarProvider = imageProviderForSource(avatarImage);
     return Container(
       color: AppColors.surface,
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 25.r,
-            backgroundColor: AppColors.fieldSurface,
-            backgroundImage: AssetImage(avatarAsset),
+          ClipOval(
+            child: Container(
+              width: 50.r,
+              height: 50.r,
+              color: AppColors.fieldSurface,
+              child: avatarProvider == null
+                  ? const Icon(Icons.person, color: AppColors.textSecondary)
+                  : Image(
+                      image: avatarProvider,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(
+                          Icons.person,
+                          color: AppColors.textSecondary,
+                        );
+                      },
+                    ),
+            ),
           ),
           SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
- 
+import '../widgets/post_card.dart';
+
 // The newsfeed: a list of two posts.
 // TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
 // and write your own post text.
 // TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
 // with their name and write their post text.
- 
+
 class Post {
   Post({
     required this.authorName,
@@ -18,7 +18,7 @@ class Post {
     required this.avatarAsset,
     this.imageAsset,
   });
- 
+
   final String authorName;
   final String date;
   final String text;
@@ -28,14 +28,14 @@ class Post {
   final String avatarAsset;
   final String? imageAsset;
 }
- 
+
 class NewsFeedScreen extends StatefulWidget {
   const NewsFeedScreen({super.key});
- 
+
   @override
   State<NewsFeedScreen> createState() => _NewsFeedScreenState();
 }
- 
+
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
     Post(
@@ -69,7 +69,8 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     Post(
       authorName: 'Lance Quinones',
       date: 'November 15, 2026',
-      text: 'belated happy halloween sa lahat! sana nag enjoy kayo sa trick or treat',
+      text:
+          'belated happy halloween sa lahat! sana nag enjoy kayo sa trick or treat',
       likes: 143,
       comments: 27,
       shares: 8,
@@ -135,20 +136,20 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       avatarAsset: 'assets/images/profile9.jpg',
     ),
   ];
- 
+
   void _likePost(int index) {
     setState(() {
       _posts[index].likes += 1;
     });
   }
- 
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
@@ -163,4 +164,3 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     );
   }
 }
- 

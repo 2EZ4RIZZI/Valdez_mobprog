@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
-// The main screen: the app title and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
+// The main screen: a tab title and bottom navigation for the app's pages.
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,9 +17,12 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
+  static const List<String> _tabTitles = ['Home', 'Notifications', 'Profile'];
+
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
     NotificationScreen(),
+    ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -33,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Ricci Valdez App',
+          _tabTitles[_selectedIndex],
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 24.sp,
@@ -43,11 +46,15 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: <BottomNavigationBarItem>[
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: _tabTitles[0]),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
-            label: 'Notifications',
+            label: _tabTitles[1],
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: _tabTitles[2],
           ),
         ],
         currentIndex: _selectedIndex,

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
- 
+import '../widgets/custom_info.dart';
+
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
- 
+
   @override
   State<NotificationScreen> createState() => _NotificationScreenState();
 }
- 
+
 class _NotificationScreenState extends State<NotificationScreen> {
   static const Map<String, String> _profileAssetsByName = {
     'Ricci Valdez': 'assets/images/profile1.jpg',
@@ -22,7 +22,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     'Arjay Postor': 'assets/images/profile8.jpg',
     'Hanz Dela Cruz': 'assets/images/profile9.jpg',
   };
- 
+
   final List<Map<String, String>> notifications = [
     {
       'name': 'Thomaro Malaca',
@@ -125,7 +125,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'description': 'Commented on your latest picture.',
     },
   ];
- 
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -137,12 +137,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemBuilder: (context, index) {
           final item = notifications[index];
           final name = item['name']!;
- 
-          return notif.Notification(
+
+          return CustomInfo(
             name: name,
             post: item['post']!,
             description: item['description']!,
-            avatarAsset:
+            avatarImage:
                 _profileAssetsByName[name] ?? 'assets/images/profile1.jpg',
           );
         },

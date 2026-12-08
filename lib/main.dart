@@ -30,13 +30,15 @@ class MyApp extends StatelessWidget {
             brightness: Brightness.dark,
             colorScheme:
                 ColorScheme.fromSeed(
-                  seedColor: AppColors.accent,
+                  seedColor: AppColors.red,
                   brightness: Brightness.dark,
                 ).copyWith(
-                  primary: AppColors.accent,
-                  onPrimary: AppColors.charcoal,
-                  secondary: AppColors.accent,
-                  onSecondary: AppColors.charcoal,
+                  primary: AppColors.red,
+                  onPrimary: AppColors.cream,
+                  secondary: AppColors.orange,
+                  onSecondary: AppColors.black,
+                  tertiary: AppColors.yellow,
+                  onTertiary: AppColors.black,
                   surface: AppColors.surface,
                   onSurface: AppColors.textPrimary,
                 ),
@@ -46,7 +48,7 @@ class MyApp extends StatelessWidget {
               displayColor: AppColors.textPrimary,
             ),
             iconTheme: const IconThemeData(color: AppColors.textPrimary),
-            dividerColor: AppColors.charcoal,
+            dividerColor: AppColors.black,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.surface,
               foregroundColor: AppColors.textPrimary,
