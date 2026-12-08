@@ -6,11 +6,17 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  static const Color accent = Color(0xFFFFA31A);
-  static const Color charcoal = Color(0xFF1B1B1B);
+  static const Color black = Color(0xFF000000);
+  static const Color charcoal = Color(0xFF171717);
+  static const Color red = Color(0xFFC62827);
+  static const Color orange = Color(0xFFF36B39);
+  static const Color yellow = Color(0xFFF5B941);
+  static const Color cream = Color(0xFFFEF4EA);
+
+  static const Color accent = orange;
   static const Color surface = charcoal;
   static const Color fieldSurface = charcoal;
-  static const Color textPrimary = accent;
-  static const Color textSecondary = accent;
-  static const Color background = charcoal;
+  static const Color textPrimary = cream;
+  static const Color textSecondary = yellow;
+  static const Color background = black;
 }
